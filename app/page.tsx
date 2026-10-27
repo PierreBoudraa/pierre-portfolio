@@ -138,10 +138,30 @@ const projects: Project[] = [
     sourceUrl: "https://github.com/PierreBoudraa/undercoverinfinite",
     screenshot: "/screenshots/UndercoverInfinite.png",
   },
+  {
+    number: "15",
+    name: "Undercover Video Maker",
+    stack: "Python · FastAPI · faster-whisper · FFmpeg",
+    description: "Outil web local qui place automatiquement les indices d'Undercover dans une vidéo, à la seconde où ils sont prononcés : transcription de la parole (faster-whisper), alignement par correspondance floue insensible aux accents, rendu FFmpeg. Compagnon d'Undercover Infinite, réalisé pour le hackathon Build With AI: Basics.",
+    url: "https://youtu.be/SuWejFJebWY",
+    sourceUrl: "https://github.com/PierreBoudraa/undercoverEditing",
+    screenshot: "/screenshots/UndercoverVideoMaker.png",
+    metric: "4 indices sur 4 placés au bon moment sur le clip de test. La détection du locuteur par le mouvement (2 réussites sur 4) a été testée puis abandonnée.",
+  },
+  {
+    number: "16",
+    name: "Bobathon ESILV × Probabl × IBM - Scores moteurs Parkinson",
+    stack: "Python · scikit-learn · skore · Kaggle",
+    description: "Régression du score moteur de Parkinson sur 44 600 visites de 5 600 patients, évaluée en RMSE sur 11 013 visites inconnues. Validation croisée groupée par patient, détection et élimination d'une fuite de données, modèle en deux étages. Projet d'équipe (4), expériences tracées sur Skore Hub, développement assisté par IBM Bob.",
+    url: "https://github.com/PierreBoudraa/bobathon",
+    isCodeOnly: true,
+    screenshot: "/screenshots/bobathon.png",
+    metric: "RMSE ramenée de 16,5 à 3,87 en validation, 3,62 sur Kaggle.",
+  },
 ];
 
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredNumbers = ["10", "08", "12", "07"];
+const featuredNumbers = ["10", "08", "15", "16"];
 
 const featuredProjects = featuredNumbers
   .map((n) => projects.find((p) => p.number === n))
