@@ -69,8 +69,8 @@ const projects: Project[] = [
   {
     number: "17",
     name: "La Grande Course (runner)",
-    stack: "Next.js · TypeScript · Canvas 2D · Web Audio",
-    description: "Runner à trois voies en pseudo-3D (projection perspective maison, sans moteur 3D) : Moustache ou Brutus fuit l'Aspirateur, obstacles générés en garantissant une voie libre, bonus, cycle jour/nuit, gestes tactiles.",
+    stack: "Next.js · TypeScript · three.js · Web Audio",
+    description: "Runner à trois voies en 3D (three.js) : personnage modélisé avec ombrage cartoon et contours, cape animée, ombres et cycle jour/nuit ; génération d'obstacles qui garantit toujours une voie libre (vérifiée par simulation), bonus, gestes tactiles.",
     url: "https://runner-game-olive.vercel.app/",
     sourceUrl: "https://github.com/PierreBoudraa/runner-game",
     screenshot: "/screenshots/RunnerGame.png",
