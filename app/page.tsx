@@ -167,10 +167,20 @@ const projects: Project[] = [
     screenshot: "/screenshots/bobathon.png",
     metric: "RMSE ramenée de 16,5 à 3,87 en validation, 3,62 sur Kaggle.",
   },
+  {
+    number: "18",
+    name: "Réseau de neurones from scratch - Chiffres manuscrits",
+    stack: "Python · NumPy · JavaScript",
+    description: "Réseau de neurones codé à la main en NumPy, sans framework de deep learning : forward pass, backpropagation vérifiée par gradient checking, régularisation L2 et dropout. Démo web : on dessine un chiffre et l'inférence tourne en JavaScript dans le navigateur, avec le même prétraitement que les images MNIST.",
+    url: "https://pierreboudraa.github.io/mnist-from-scratch/web/",
+    sourceUrl: "https://github.com/PierreBoudraa/mnist-from-scratch",
+    screenshot: "/screenshots/mnist-from-scratch.png",
+    metric: "98,17 % de précision sur les 10 000 images de test MNIST (98,02 % sans régularisation).",
+  },
 ];
 
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredNumbers = ["10", "08", "15", "16"];
+const featuredNumbers = ["18", "10", "08", "15"];
 
 const featuredProjects = featuredNumbers
   .map((n) => projects.find((p) => p.number === n))
@@ -184,7 +194,7 @@ const roadmap = [
 ];
 
 const stack = [
-  "Python", "C++", "C#", "SQL", "PyTorch", "scikit-learn", "pandas",
+  "Python", "C++", "C#", "SQL", "PyTorch", "scikit-learn", "pandas", "NumPy",
   "Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Git", "Vercel",
 ];
 
