@@ -103,6 +103,15 @@ const projects: Project[] = [
     screenshot: "/screenshots/MemoryGame.png",
   },
   {
+    number: "22",
+    name: "Moustache le Magnifique 3D (plateforme 3D)",
+    stack: "JavaScript · three.js · Web Audio",
+    description: "Niveau de plateforme 3D en îles-dioramas : collisions boîtes et cylindres rangés dans une grille spatiale, simulées à pas fixe de 120 Hz (montée des marches, transport par les plateformes mobiles), caméra qui anticipe et évite les décors. Décor fusionné en 3 maillages, personnages en ombrage cartoon. Chaque passage du niveau est validé par un pilote automatique.",
+    url: "https://moustache-3d.vercel.app/",
+    sourceUrl: "https://github.com/PierreBoudraa/moustache-3d",
+    screenshot: "/screenshots/Moustache3D.png",
+  },
+  {
     number: "07",
     name: "LivInParisDemo",
     stack: "Next.js · React · TypeScript",
