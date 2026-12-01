@@ -89,8 +89,8 @@ const projects: Project[] = [
     name: "Croâ Express : la Rue des Matous",
     stack: "JavaScript · three.js · Web Audio",
     description: "Niveau du jeu de bouée Croâ Express transposé dans l'univers Chats contre Chiens : Brutus modélisé en 3D à partir de primitives three.js avec contours cartoon, décors du quartier rendus en instances (niches, arbres à chat, chats sur les berges), chats embusqués et pots de fleurs annoncés par leur ombre.",
-    url: "https://croa-chats-chiens.vercel.app/",
-    sourceUrl: "https://github.com/PierreBoudraa/croa-chats-chiens",
+    url: "https://croaexpress-chatvschien.vercel.app/",
+    sourceUrl: "https://github.com/PierreBoudraa/croaexpress_chatvschien",
     screenshot: "/screenshots/CroaChatsChiens.png",
   },
   {
@@ -99,7 +99,7 @@ const projects: Project[] = [
     stack: "JavaScript · CSS 3D · Web Audio",
     description: "Memory aux cartes retournées en CSS 3D : mode solo (coups, chrono, séries, records) et duel Équipe Chats contre Équipe Chiens où une paire de sa propre famille vaut double. 4 difficultés, grille recalculée pour tenir sur tout écran, jouable à la souris, au doigt ou au clavier.",
     url: "https://memory-chats-chiens.vercel.app/",
-    sourceUrl: "https://github.com/PierreBoudraa/memory-chats-chiens",
+    sourceUrl: "https://github.com/PierreBoudraa/memory",
     screenshot: "/screenshots/MemoryGame.png",
   },
   {
