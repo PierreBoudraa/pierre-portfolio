@@ -231,10 +231,20 @@ const projects: Project[] = [
     screenshot: "/screenshots/mnist-from-scratch.png",
     metric: "98,17 % de précision sur les 10 000 images de test MNIST (98,02 % sans régularisation).",
   },
+  {
+    number: "25",
+    name: "Prévision de la fréquentation du métro et du RER",
+    stack: "Python · pandas · scikit-learn · JavaScript",
+    description: "Prévision à 1-7 jours des validations sur le réseau ferré d'Île-de-France et ses 10 grands pôles, à partir de 11 ans de données ouvertes IDFM (7 formats de fichiers harmonisés, identifiants de stations changés en 2025). Gradient boosting avec jours fériés, ponts et vacances scolaires, validation dans le temps sans fuite de données, fourchette 80 % recalibrée. Dashboard interactif.",
+    url: "https://pierreboudraa.github.io/frequentation-idf/web/",
+    sourceUrl: "https://github.com/PierreBoudraa/frequentation-idf",
+    screenshot: "/screenshots/frequentation-idf.png",
+    metric: "Test sur toute l'année 2025 : 3,6 % d'erreur (WAPE) sur le réseau contre 8,9 % pour la prévision naïve, 8,1 % contre 47,9 % les jours fériés.",
+  },
 ];
 
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredNumbers = ["18", "10", "08", "15"];
+const featuredNumbers = ["25", "18", "10", "15"];
 
 const featuredProjects = featuredNumbers
   .map((n) => projects.find((p) => p.number === n))
