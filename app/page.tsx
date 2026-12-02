@@ -235,11 +235,11 @@ const projects: Project[] = [
     number: "25",
     name: "Prévision de la fréquentation du métro et du RER",
     stack: "Python · pandas · scikit-learn · JavaScript",
-    description: "Prévision à 1-7 jours des validations sur le réseau ferré d'Île-de-France et ses 10 grands pôles, à partir de 11 ans de données ouvertes IDFM (7 formats de fichiers harmonisés, identifiants de stations changés en 2025). Gradient boosting avec jours fériés, ponts et vacances scolaires, validation dans le temps sans fuite de données, fourchette 80 % recalibrée. Dashboard interactif.",
+    description: "Prévision à 1-7 jours des validations sur le réseau ferré d'Île-de-France et ses 10 grands pôles, à partir de 11 ans et demi de données ouvertes IDFM (8 formats de fichiers harmonisés, zones d'arrêt renumérotées en 2025 et 2026). Gradient boosting avec jours fériés, ponts, vacances scolaires et événements connus à l'avance, validation dans le temps sans fuite de données, fourchette 80 % calibrée. Dashboard interactif.",
     url: "https://pierreboudraa.github.io/frequentation-idf/web/",
     sourceUrl: "https://github.com/PierreBoudraa/frequentation-idf",
     screenshot: "/screenshots/frequentation-idf.png",
-    metric: "Test sur toute l'année 2025 : 3,6 % d'erreur (WAPE) sur le réseau contre 8,9 % pour la prévision naïve, 8,1 % contre 47,9 % les jours fériés.",
+    metric: "Test sur le 1er semestre 2026, jamais vu : 3,8 % d'erreur (WAPE) sur le réseau contre 8,2 % pour la prévision naïve ; 14 % contre 53 % les jours fériés.",
   },
 ];
 
