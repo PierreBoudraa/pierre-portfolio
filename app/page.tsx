@@ -253,9 +253,9 @@ const pick = (numbers: string[]) =>
 const featuredProjects = pick(["27", "25", "18", "26"]);
 
 // Les autres projets, regroupés par thème, dans l'ordre d'affichage.
-const dataProjects = pick(["16", "08", "13"]);
+const dataProjects = pick(["16", "10", "08", "13"]);
 const appProjects = pick(["07", "12", "11", "09", "14"]);
-const gameProjects = pick(["10", "22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
+const gameProjects = pick(["22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
 
 function ProjectLinks({ project, className }: { project: Project; className: string }) {
   return (
