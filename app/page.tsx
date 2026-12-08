@@ -11,29 +11,15 @@ type Project = {
   stack: string;
   description: string;
   url: string;
+  urlLabel?: string;
   sourceUrl?: string;
+  sourceLabel?: string;
   isCodeOnly?: boolean;
   screenshot: string;
   metric?: string;
 };
 
 const projects: Project[] = [
-  {
-    number: "01",
-    name: "Chronomètre",
-    stack: "Next.js · React · TypeScript",
-    description: "Chrono avec tours (laps), gestion d'état temps réel via hooks React.",
-    url: "https://mon-projet-snowy-alpha.vercel.app/",
-    screenshot: "/screenshots/Chronomètre.png",
-  },
-  {
-    number: "02",
-    name: "Calculatrice",
-    stack: "Next.js · React · TypeScript",
-    description: "Calculatrice fidèle à une app native, logique de calcul en chaîne.",
-    url: "https://calculator-app-woad-chi.vercel.app/",
-    screenshot: "/screenshots/Calculatrice.png",
-  },
   {
     number: "03",
     name: "La Bande à Moustache (Snake)",
@@ -202,14 +188,16 @@ const projects: Project[] = [
     screenshot: "/screenshots/UndercoverInfinite.png",
   },
   {
-    number: "15",
-    name: "Undercover Video Maker",
-    stack: "Python · FastAPI · faster-whisper · FFmpeg",
-    description: "Outil web local qui place automatiquement les indices d'Undercover dans une vidéo, à la seconde où ils sont prononcés : transcription de la parole (faster-whisper), alignement par correspondance floue insensible aux accents, rendu FFmpeg. Compagnon d'Undercover Infinite, réalisé pour le hackathon Build With AI: Basics.",
-    url: "https://youtu.be/SuWejFJebWY",
+    number: "26",
+    name: "Video Lab - Montage vidéo assisté par IA",
+    stack: "Python · FastAPI · faster-whisper · YuNet · FFmpeg · React · TypeScript",
+    description: "Montage vidéo assisté par IA, entièrement en local, sans API. Undercover : indices affichés à l'instant où ils sont prononcés (transcription faster-whisper, alignement sur les indices attendus). Sous-titres automatiques stylés pour TikTok, Reels et Shorts, mots forts et emojis choisis automatiquement. Anonymisation : visages détectés (YuNet), suivis et cachés sous un emoji, un flou ou des pixels. Code privé.",
+    url: "https://github.com/PierreBoudraa/videolab-showcase",
+    urlLabel: "Présentation",
     sourceUrl: "https://github.com/PierreBoudraa/undercoverEditing",
-    screenshot: "/screenshots/UndercoverVideoMaker.png",
-    metric: "4 indices sur 4 placés au bon moment sur le clip de test. La détection du locuteur par le mouvement (2 réussites sur 4) a été testée puis abandonnée.",
+    sourceLabel: "Code (version hackathon)",
+    screenshot: "/screenshots/VideoLab.png",
+    metric: "Anonymisation : 99,87 % des 65 755 visages de 4 vidéos entièrement couverts par leur masque. Indices calés à 48 ms en moyenne du début du mot prononcé.",
   },
   {
     number: "16",
@@ -243,14 +231,83 @@ const projects: Project[] = [
   },
 ];
 
+const linkClass = "text-[#8b8a99] hover:text-[#ffb400] transition-colors text-sm";
+const monoStyle = { fontFamily: "var(--font-mono)" } as const;
+
+const pick = (numbers: string[]) =>
+  numbers
+    .map((n) => projects.find((p) => p.number === n))
+    .filter((p): p is Project => Boolean(p));
+
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredNumbers = ["25", "18", "10", "15"];
+const featuredProjects = pick(["25", "18", "10", "26"]);
 
-const featuredProjects = featuredNumbers
-  .map((n) => projects.find((p) => p.number === n))
-  .filter((p): p is Project => Boolean(p));
+// Les autres projets, regroupés par thème, dans l'ordre d'affichage.
+const dataProjects = pick(["16", "08", "13"]);
+const appProjects = pick(["07", "12", "11", "09", "14"]);
+const gameProjects = pick(["22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
 
-const otherProjects = projects.filter((p) => !featuredNumbers.includes(p.number));
+function ProjectLinks({ project, className }: { project: Project; className: string }) {
+  return (
+    <div className={className}>
+      <a href={project.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        {project.urlLabel ?? (project.isCodeOnly ? "Code" : "Démo")}
+      </a>
+      {project.sourceUrl && (
+        <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {project.sourceLabel ?? "Code"}
+        </a>
+      )}
+    </div>
+  );
+}
+
+function ProjectRows({ title, items }: { title: string; items: Project[] }) {
+  return (
+    <section className="py-16 border-t border-[#2a2a38]">
+      <p className="text-sm text-[#8b8a99] mb-8" style={monoStyle}>
+        {title} : {items.length}
+      </p>
+
+      <div className="flex flex-col">
+        {items.map((project, index) => (
+          <div
+            key={project.number}
+            className="group flex items-start gap-6 py-6 border-b border-[#2a2a38] hover:bg-[#1b1b26] transition-colors px-2 -mx-2 rounded"
+          >
+            <span className="text-sm text-[#8b8a99] pt-1" style={monoStyle}>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="relative w-28 h-20 shrink-0 rounded overflow-hidden bg-[#1b1b26] border border-[#2a2a38]">
+              <Image
+                src={project.screenshot}
+                alt={`Aperçu du projet ${project.name}`}
+                fill
+                sizes="112px"
+                className="object-contain"
+              />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-xl font-medium mb-1 group-hover:text-[#ffb400] transition-colors">
+                {project.name}
+              </h3>
+              <p className="text-sm text-[#8b8a99] mb-2">{project.description}</p>
+              {project.metric && (
+                <p className="text-sm text-[#f3efe6] mb-2 border-l-2 border-[#59d9c4] pl-3">
+                  {project.metric}
+                </p>
+              )}
+              <p className="text-xs text-[#59d9c4]" style={monoStyle}>
+                {project.stack}
+              </p>
+            </div>
+            <ProjectLinks project={project} className="flex flex-col gap-1 items-end pt-1 shrink-0" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 const roadmap = [
   { date: "À venir", title: "Agent IA", note: "Agent avec accès à des outils (recherche, calcul)." },
@@ -261,9 +318,6 @@ const stack = [
   "Python", "C++", "C#", "SQL", "PyTorch", "scikit-learn", "pandas", "NumPy",
   "Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Git", "Vercel",
 ];
-
-const linkClass = "text-[#8b8a99] hover:text-[#ffb400] transition-colors text-sm";
-const monoStyle = { fontFamily: "var(--font-mono)" } as const;
 
 export default function Home() {
   const [typedText, setTypedText] = useState("");
@@ -365,68 +419,68 @@ export default function Home() {
                   <p className="text-xs text-[#59d9c4] mb-4" style={monoStyle}>
                     {project.stack}
                   </p>
-                  <div className="flex gap-4 mt-auto">
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      {project.isCodeOnly ? "Code" : "Démo"}
-                    </a>
-                    {project.sourceUrl && (
-                      <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        Code
-                      </a>
-                    )}
-                  </div>
+                  <ProjectLinks project={project} className="flex flex-wrap gap-x-4 gap-y-1 mt-auto" />
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* Autres projets */}
-        <section className="py-16 border-t border-[#2a2a38]">
-          <p className="text-sm text-[#8b8a99] mb-8" style={monoStyle}>
-            Autres projets : {otherProjects.length}
-          </p>
+        {/* Autres projets, par thème */}
+        <ProjectRows title="Data & IA" items={dataProjects} />
+        <ProjectRows title="Applications & algorithmique" items={appProjects} />
 
-          <div className="flex flex-col">
-            {otherProjects.map((project, index) => (
-              <div
-                key={project.number}
-                className="group flex items-start gap-6 py-6 border-b border-[#2a2a38] hover:bg-[#1b1b26] transition-colors px-2 -mx-2 rounded"
-              >
-                <span className="text-sm text-[#8b8a99] pt-1" style={monoStyle}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="relative w-28 h-20 shrink-0 rounded overflow-hidden bg-[#1b1b26] border border-[#2a2a38]">
-                  <Image
-                    src={project.screenshot}
-                    alt={`Aperçu du projet ${project.name}`}
-                    fill
-                    sizes="112px"
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-medium mb-1 group-hover:text-[#ffb400] transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="text-sm text-[#8b8a99] mb-2">{project.description}</p>
-                  <p className="text-xs text-[#59d9c4]" style={monoStyle}>
-                    {project.stack}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-1 items-end pt-1 shrink-0">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {project.isCodeOnly ? "Code" : "Démo"}
-                  </a>
-                  {project.sourceUrl && (
-                    <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Code
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Jeux web, repliés par défaut */}
+        <section className="py-16 border-t border-[#2a2a38]">
+          <details className="group/games">
+            <summary
+              className="flex items-baseline justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+              style={monoStyle}
+            >
+              <span className="text-sm text-[#8b8a99]">
+                Jeux web, univers Chats contre Chiens : {gameProjects.length}
+              </span>
+              <span className="text-sm text-[#8b8a99] hover:text-[#ffb400] transition-colors">
+                <span className="group-open/games:hidden">Afficher</span>
+                <span className="hidden group-open/games:inline">Masquer</span>
+              </span>
+            </summary>
+            <p className="text-sm text-[#8b8a99] mt-4 max-w-xl">
+              Jeux jouables dans le navigateur, codés sans moteur de jeu : physique à pas fixe, génération
+              procédurale, IA des ennemis, niveaux validés par des pilotes automatiques.
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-2 mt-8">
+              {gameProjects.map((project) => (
+                <article
+                  key={project.number}
+                  className="group flex flex-col rounded border border-[#2a2a38] bg-[#14141c] hover:bg-[#1b1b26] transition-colors overflow-hidden"
+                >
+                  <div className="relative w-full h-32 bg-[#1b1b26] border-b border-[#2a2a38]">
+                    <Image
+                      src={project.screenshot}
+                      alt={`Aperçu du projet ${project.name}`}
+                      fill
+                      sizes="(min-width: 640px) 360px, 100vw"
+                      className="object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-col flex-1 p-4">
+                    <h3 className="text-base font-medium mb-2 group-hover:text-[#ffb400] transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="text-xs text-[#8b8a99] mb-3 line-clamp-4" title={project.description}>
+                      {project.description}
+                    </p>
+                    <p className="text-xs text-[#59d9c4] mb-3" style={monoStyle}>
+                      {project.stack}
+                    </p>
+                    <ProjectLinks project={project} className="flex gap-4 mt-auto" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </details>
         </section>
 
         {/* Roadmap */}
