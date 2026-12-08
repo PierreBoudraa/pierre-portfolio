@@ -229,6 +229,16 @@ const projects: Project[] = [
     screenshot: "/screenshots/frequentation-idf.png",
     metric: "Test sur le 1er semestre 2026, jamais vu : 3,8 % d'erreur (WAPE) sur le réseau contre 8,2 % pour la prévision naïve ; 14 % contre 53 % les jours fériés.",
   },
+  {
+    number: "27",
+    name: "Agent IA - Questions sur la fréquentation du métro et du RER",
+    stack: "Python · FastAPI · pandas · LLM (tool calling) · Vercel",
+    description: "On pose une question en français, un agent LLM appelle 7 outils pandas sur les données IDFM (classements, comparaisons, calendrier, prévisions du modèle) et répond. Le modèle ne calcule rien : un vérificateur contrôle que chaque chiffre de la réponse vient d'un résultat d'outil, sinon il demande une correction puis affiche un avertissement. Backend FastAPI avec la clé API côté serveur et des limites d'usage, jeu d'évaluation à réponses calculées, comparaison entre un modèle local (Ollama) et des modèles en ligne (Groq).",
+    url: "https://agent-idf.vercel.app/",
+    sourceUrl: "https://github.com/PierreBoudraa/agent-idf",
+    screenshot: "/screenshots/agent-idf.png",
+    metric: "16/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 1,1 s ; 14/16 pour un modèle local de 4 milliards de paramètres.",
+  },
 ];
 
 const linkClass = "text-[#8b8a99] hover:text-[#ffb400] transition-colors text-sm";
@@ -240,12 +250,12 @@ const pick = (numbers: string[]) =>
     .filter((p): p is Project => Boolean(p));
 
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredProjects = pick(["25", "18", "10", "26"]);
+const featuredProjects = pick(["27", "25", "18", "26"]);
 
 // Les autres projets, regroupés par thème, dans l'ordre d'affichage.
 const dataProjects = pick(["16", "08", "13"]);
 const appProjects = pick(["07", "12", "11", "09", "14"]);
-const gameProjects = pick(["22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
+const gameProjects = pick(["10", "22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
 
 function ProjectLinks({ project, className }: { project: Project; className: string }) {
   return (
