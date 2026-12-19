@@ -239,6 +239,16 @@ const projects: Project[] = [
     screenshot: "/screenshots/agent-idf.png",
     metric: "16/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 1,1 s ; 14/16 pour un modèle local de 4 milliards de paramètres.",
   },
+  {
+    number: "28",
+    name: "Scoring de crédit - Quels prêts financer ?",
+    stack: "Python · SQL (DuckDB) · LightGBM · JavaScript",
+    description: "Sélection de prêts par profit attendu, sur les données réelles de LendingClub. Un modèle de survie prévoit le risque de défaut trimestre par trimestre et apprend aussi sur les prêts encore en cours, sans utiliser leur issue future. Méthode choisie sur 2014, puis testée sur 2015. Démo web : on modifie un emprunteur fictif, le modèle tourne dans le navigateur et montre ce qui pèse dans la décision.",
+    url: "https://pierreboudraa.github.io/scoring-credit/",
+    sourceUrl: "https://github.com/PierreBoudraa/scoring-credit",
+    screenshot: "/screenshots/scoring-credit.png",
+    metric: "Test sur 283 173 prêts de 2015, en finançant la moitié des montants demandés : 2,16 % de rendement net contre 1,75 % avec les notes de LendingClub, soit 7,4 M$ de plus.",
+  },
 ];
 
 const linkClass = "text-[#8b8a99] hover:text-[#ffb400] transition-colors text-sm";
@@ -250,10 +260,10 @@ const pick = (numbers: string[]) =>
     .filter((p): p is Project => Boolean(p));
 
 // Projets mis en avant, dans l'ordre d'affichage (par numéro).
-const featuredProjects = pick(["27", "25", "18", "26"]);
+const featuredProjects = pick(["28", "27", "25", "26"]);
 
 // Les autres projets, regroupés par thème, dans l'ordre d'affichage.
-const dataProjects = pick(["16", "10", "08", "13"]);
+const dataProjects = pick(["18", "16", "10", "08", "13"]);
 const appProjects = pick(["07", "12", "11", "09", "14"]);
 const gameProjects = pick(["22", "20", "24", "23", "17", "19", "05", "06", "04", "03", "21"]);
 
