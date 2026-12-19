@@ -197,7 +197,7 @@ const projects: Project[] = [
     sourceUrl: "https://github.com/PierreBoudraa/undercoverEditing",
     sourceLabel: "Code (version hackathon)",
     screenshot: "/screenshots/VideoLab.png",
-    metric: "Anonymisation : 99,87 % des 65 755 visages de 4 vidéos entièrement couverts par leur masque. Indices calés à 48 ms en moyenne du début du mot prononcé.",
+    metric: "Anonymisation : 99,87 % des 65 755 visages détectés dans 4 vidéos entièrement couverts par leur masque. Mots calés à 48 ms en moyenne de leur début, sur une voix de synthèse.",
   },
   {
     number: "16",
@@ -237,7 +237,7 @@ const projects: Project[] = [
     url: "https://agent-idf.vercel.app/",
     sourceUrl: "https://github.com/PierreBoudraa/agent-idf",
     screenshot: "/screenshots/agent-idf.png",
-    metric: "16/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 1,1 s ; 14/16 pour un modèle local de 4 milliards de paramètres.",
+    metric: "15/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 0,8 s (médiane) ; 14/16 pour un modèle local de 4 milliards de paramètres.",
   },
   {
     number: "28",
