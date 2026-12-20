@@ -237,7 +237,7 @@ const projects: Project[] = [
     url: "https://agent-idf.vercel.app/",
     sourceUrl: "https://github.com/PierreBoudraa/agent-idf",
     screenshot: "/screenshots/agent-idf.png",
-    metric: "15/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 0,8 s (médiane) ; 14/16 pour un modèle local de 4 milliards de paramètres.",
+    metric: "15/16 bonnes réponses sur le jeu d'évaluation, dont 3 questions hors données refusées sans inventer, en 0,7 s (médiane) ; 14/16 pour un modèle local de 4 milliards de paramètres.",
   },
   {
     number: "28",
