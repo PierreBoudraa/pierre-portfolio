@@ -386,7 +386,7 @@ export default function Home() {
           </p>
           <p className="text-base text-[#8b8a99] max-w-xl mb-8">
             En 4<sup>e</sup> année de double diplôme ESILV / EMLV, je recherche un{" "}
-            <span className="text-[#f3efe6]">stage de 4 mois (avril–juillet 2027) en Data Science / Machine Learning</span>.
+            <span className="text-[#f3efe6]">stage de 4 à 6 mois à partir du 12 avril 2027 en Data Science / Machine Learning</span>.
           </p>
           <div className="flex flex-wrap gap-4 text-sm" style={monoStyle}>
             <a
